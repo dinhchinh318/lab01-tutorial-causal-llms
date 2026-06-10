@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:12,000
+Causality for Large Language Models: từ tương quan đến hành động đáng tin cậy.
+
+2
+00:00:12,000 --> 00:02:10,000
+LLM có thể tạo câu trả lời nghe hợp lý nhưng sai về thế giới, như ví dụ keo dán pizza hoặc ăn đá.
+
+3
+00:02:10,000 --> 00:04:30,000
+RAG giúp truy xuất thông tin, nhưng structured reasoning và causal reasoning mới giúp mô hình hỏi: nếu can thiệp thì kết quả có đổi không?
+
+4
+00:04:30,000 --> 00:08:00,000
+Correlation không phải causation. Mùa hè có thể làm cả doanh số kem và số vụ cá mập tăng, tạo tương quan giả.
+
+5
+00:08:00,000 --> 00:12:00,000
+Causal graph biểu diễn biến bằng node và quan hệ nhân quả bằng mũi tên có hướng.
+
+6
+00:12:00,000 --> 00:16:00,000
+Ba cấu trúc cơ bản là chain, fork hay confounder, và collider. Conditioning trên collider có thể tạo phụ thuộc giả.
+
+7
+00:16:00,000 --> 00:19:30,000
+Intervention khác observation. P(Y|X) không giống P(Y|do(X)) khi có confounder.
+
+8
+00:19:30,000 --> 00:21:30,000
+Simpson's paradox cho thấy kết luận từ thống kê tổng thể có thể đảo ngược khi kiểm soát biến gây nhiễu.
+
+9
+00:21:30,000 --> 00:23:00,000
+LLM thường giỏi nhớ kiến thức nhân quả quen thuộc, nhưng còn yếu ở formal causal reasoning trên graph mới.
+
+10
+00:23:00,000 --> 00:24:30,000
+Causality còn giúp mở hộp đen LLM qua black-box tests, white-box interventions và activation patching.
+
+11
+00:24:30,000 --> 00:25:00,000
+Causality là cây cầu từ dữ liệu quá khứ đến hành động đáng tin cậy trong tương lai.

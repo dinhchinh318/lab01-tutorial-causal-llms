@@ -1,0 +1,2800 @@
+﻿1
+00:00:00,000 --> 00:00:03,771
+Hãy tưởng tượng bạn hỏi một hệ
+thống AI:
+
+2
+00:00:03,771 --> 00:00:07,730
+"Làm sao để phô mai dính hơn trên
+pizza?".
+
+3
+00:00:07,730 --> 00:00:12,204
+Và nó trả lời rất tự tin rằng bạn
+có thể dùng một chút keo
+
+4
+00:00:12,204 --> 00:00:15,409
+không độc hại. Nghe thì buồn cười,
+
+5
+00:00:15,409 --> 00:00:19,369
+nhưng đây không chỉ là một lỗi
+fact-check.
+
+6
+00:00:19,369 --> 00:00:22,291
+Nó cho thấy một vấn đề sâu hơn:
+
+7
+00:00:22,291 --> 00:00:26,765
+mô hình có thể bắt chước pattern
+trong văn bản rất tốt,
+
+8
+00:00:26,765 --> 00:00:31,239
+nhưng chưa chắc hiểu cơ chế thật
+phía sau thế giới.
+
+9
+00:00:31,239 --> 00:00:36,073
+Các mô hình ngôn ngữ lớn, như GPT,
+Gemini hay LLaMA,
+
+10
+00:00:36,073 --> 00:00:40,166
+học từ một lượng văn bản khổng lồ.
+
+11
+00:00:40,166 --> 00:00:44,860
+Chúng rất giỏi dự đoán token tiếp
+theo,
+
+12
+00:00:44,860 --> 00:00:49,694
+rất giỏi bắt mẫu câu, và trong
+nhiều trường hợp,
+
+13
+00:00:49,694 --> 00:00:52,703
+rất giỏi trả lời câu hỏi.
+
+14
+00:00:52,703 --> 00:00:57,037
+Nhưng có một câu hỏi quan trọng
+hơn:
+
+15
+00:00:57,037 --> 00:01:00,528
+khi mô hình nói "A gây ra B",
+
+16
+00:01:00,528 --> 00:01:05,362
+nó có thật sự hiểu quan hệ nguyên
+nhân - kết quả không?
+
+17
+00:01:05,362 --> 00:01:10,195
+Hay nó chỉ thấy A và B thường xuất
+hiện cùng nhau trong dữ
+
+18
+00:01:10,195 --> 00:01:11,404
+liệu?
+
+19
+00:01:11,404 --> 00:01:16,792
+Đó là lý do tutorial này đặt
+Causal Inference,
+
+20
+00:01:16,792 --> 00:01:20,097
+tức suy luận nhân quả,
+
+21
+00:01:20,097 --> 00:01:25,485
+vào trung tâm của câu chuyện về
+LLM.
+
+22
+00:01:25,485 --> 00:01:30,873
+Causal Inference không chỉ hỏi:
+"Ta quan sát thấy gì?".
+
+23
+00:01:30,873 --> 00:01:36,261
+Nó còn hỏi: "Nếu ta can thiệp thì
+chuyện gì xảy ra?".
+
+24
+00:01:36,261 --> 00:01:41,649
+Và sâu hơn nữa: "Nếu trong quá khứ
+ta làm khác đi,
+
+25
+00:01:41,649 --> 00:01:45,255
+kết quả có khác không?".
+
+26
+00:01:45,255 --> 00:01:50,643
+Ba câu hỏi này sẽ dẫn chúng ta đến
+ba tầng rất quan trọng:
+
+27
+00:01:50,643 --> 00:01:56,031
+quan sát, can thiệp, và phản thực
+tế.
+
+28
+00:01:56,031 --> 00:02:01,430
+Trong video này, chúng ta sẽ đi
+theo một mạch rất cụ thể.
+
+29
+00:02:01,430 --> 00:02:06,828
+Đầu tiên, ta nhìn lại LLM mạnh ở
+đâu và yếu ở đâu.
+
+30
+00:02:06,828 --> 00:02:12,227
+Sau đó, ta học nền tảng nhân quả:
+DAG, intervention,
+
+31
+00:02:12,227 --> 00:02:14,547
+counterfactual.
+
+32
+00:02:14,547 --> 00:02:19,946
+Tiếp theo, ta hỏi: LLM có suy luận
+nhân quả được không?
+
+33
+00:02:19,946 --> 00:02:25,344
+Rồi ta chuyển sang câu hỏi thứ
+hai:
+
+34
+00:02:25,344 --> 00:02:30,743
+có thể dùng nhân quả để hiểu bên
+trong LLM không?
+
+35
+00:02:30,743 --> 00:02:35,693
+Cuối cùng, ta nói về robustness:
+
+36
+00:02:35,693 --> 00:02:41,092
+vì sao một mô hình có thể đúng
+trong lab,
+
+37
+00:02:41,092 --> 00:02:44,185
+đúng trên benchmark,
+
+38
+00:02:44,185 --> 00:02:49,584
+nhưng lại sai khi triển khai ngoài
+đời.
+
+39
+00:02:49,584 --> 00:02:55,174
+Mục tiêu không phải là biến bạn
+thành chuyên gia causal
+
+40
+00:02:55,174 --> 00:02:59,309
+inference sau một giờ.
+
+41
+00:02:59,309 --> 00:03:04,898
+Mục tiêu là để bạn có một bản đồ
+rõ ràng:
+
+42
+00:03:04,898 --> 00:03:10,488
+khi nào LLM chỉ đang học tương
+quan,
+
+43
+00:03:10,488 --> 00:03:16,078
+khi nào ta cần nói về nguyên nhân,
+
+44
+00:03:16,078 --> 00:03:21,667
+và vì sao các công cụ nhân quả lại
+quan trọng cho thế hệ
+
+45
+00:03:21,667 --> 00:03:24,111
+AI tiếp theo.
+
+46
+00:03:24,111 --> 00:03:29,700
+Hãy bắt đầu từ thứ quen thuộc
+nhất:
+
+47
+00:03:29,700 --> 00:03:34,211
+LLM thực sự đang làm gì?
+
+48
+00:03:34,211 --> 00:03:37,265
+Về cốt lõi,
+
+49
+00:03:37,265 --> 00:03:44,693
+một Large Language Model là một
+mạng neural được huấn
+
+50
+00:03:44,693 --> 00:03:52,121
+luyện để dự đoán token tiếp theo.
+
+51
+00:03:52,121 --> 00:03:59,549
+Nếu ta có một chuỗi token: "Mưa
+lớn có thể gây ra...",
+
+52
+00:03:59,549 --> 00:04:06,977
+mô hình sẽ tính xác suất cho các
+token tiếp theo như "lũ",
+
+53
+00:04:06,977 --> 00:04:14,406
+"ngập", "sạt lở", hoặc nhiều khả
+năng khác.
+
+54
+00:04:14,406 --> 00:04:21,834
+Nói ngắn gọn, LLM học phân phối
+xác suất của ngôn ngữ.
+
+55
+00:04:21,834 --> 00:04:29,262
+Nó học từ rất nhiều ví dụ: câu
+hỏi, câu trả lời, bài báo,
+
+56
+00:04:29,262 --> 00:04:36,690
+code, hội thoại, tài liệu kỹ
+thuật.
+
+57
+00:04:36,690 --> 00:04:41,955
+Sức mạnh của LLM đến từ việc nó
+học được rất nhiều
+
+58
+00:04:41,955 --> 00:04:43,271
+pattern:
+
+59
+00:04:43,271 --> 00:04:48,536
+pattern ngữ pháp, pattern lập
+luận, pattern code,
+
+60
+00:04:48,536 --> 00:04:50,901
+pattern hỏi đáp,
+
+61
+00:04:50,901 --> 00:04:56,167
+thậm chí cả pattern trong các bài
+giải toán.
+
+62
+00:04:56,167 --> 00:05:01,045
+Nhưng pattern không giống cơ chế.
+
+63
+00:05:01,045 --> 00:05:06,310
+Một người có thể học thuộc rất
+nhiều dạng bài mà vẫn không
+
+64
+00:05:06,310 --> 00:05:08,379
+hiểu bản chất.
+
+65
+00:05:08,379 --> 00:05:13,645
+Khi đề đổi một chút, người đó dễ
+sai.
+
+66
+00:05:13,645 --> 00:05:18,910
+LLM cũng có thể gặp vấn đề tương
+tự:
+
+67
+00:05:18,910 --> 00:05:24,175
+nó làm rất tốt trên những gì giống
+dữ liệu đã học,
+
+68
+00:05:24,175 --> 00:05:29,440
+nhưng khi câu hỏi đòi hỏi hiểu cơ
+chế, can thiệp,
+
+69
+00:05:29,440 --> 00:05:34,705
+hoặc phản thực tế, kết quả có thể
+không ổn định.
+
+70
+00:05:34,705 --> 00:05:40,817
+Tutorial chỉ ra ba điểm nghẽn kỹ
+thuật lớn của LLM.
+
+71
+00:05:40,817 --> 00:05:46,930
+Thứ nhất là causal reasoning:
+
+72
+00:05:46,930 --> 00:05:53,042
+mô hình có hiểu vì sao một sự kiện
+dẫn đến sự kiện khác
+
+73
+00:05:53,042 --> 00:05:59,154
+không? Thứ hai là
+interpretability:
+
+74
+00:05:59,154 --> 00:06:05,266
+nếu mô hình trả lời đúng hoặc sai,
+
+75
+00:06:05,266 --> 00:06:11,378
+ta có biết lý do bên trong không?
+
+76
+00:06:11,378 --> 00:06:17,490
+Thứ ba là robustness: nếu input
+đổi cách diễn đạt,
+
+77
+00:06:17,490 --> 00:06:23,310
+đổi domain, đổi môi trường,
+
+78
+00:06:23,310 --> 00:06:29,422
+mô hình có còn giữ được hiệu năng
+không?
+
+79
+00:06:29,422 --> 00:06:35,534
+Ba vấn đề này khác nhau, nhưng
+cùng có một điểm chung:
+
+80
+00:06:35,534 --> 00:06:41,646
+nếu chỉ nhìn tương quan bề mặt thì
+không đủ.
+
+81
+00:06:41,646 --> 00:06:47,436
+Lấy ví dụ causal reasoning.
+
+82
+00:06:47,436 --> 00:06:53,226
+Nếu ta nói: "Khi số người mua kem
+tăng,
+
+83
+00:06:53,226 --> 00:06:59,016
+số vụ đuối nước cũng tăng",
+
+84
+00:06:59,016 --> 00:07:04,806
+một mô hình chỉ học tương quan có
+thể nghĩ rằng mua kem
+
+85
+00:07:04,806 --> 00:07:09,211
+làm tăng đuối nước.
+
+86
+00:07:09,211 --> 00:07:15,001
+Nhưng con người sẽ đặt câu hỏi
+khác:
+
+87
+00:07:15,001 --> 00:07:20,791
+có biến nào đứng sau cả hai không?
+
+88
+00:07:20,791 --> 00:07:25,428
+Có thể là trời nóng.
+
+89
+00:07:25,428 --> 00:07:31,218
+Trời nóng làm người ta mua kem
+nhiều hơn,
+
+90
+00:07:31,218 --> 00:07:37,008
+và cũng làm nhiều người đi bơi
+hơn,
+
+91
+00:07:37,008 --> 00:07:42,797
+nên số vụ đuối nước tăng.
+
+92
+00:07:42,797 --> 00:07:48,587
+Ở đây, "trời nóng" là nguyên nhân
+chung.
+
+93
+00:07:48,587 --> 00:07:54,644
+Với interpretability, câu hỏi là:
+nếu mô hình trả lời sai,
+
+94
+00:07:54,644 --> 00:08:00,701
+ta có biết nó sai vì đâu không? Ví
+dụ,
+
+95
+00:08:00,701 --> 00:08:06,758
+một LLM có thể đánh giá hồ sơ ứng
+viên khác nhau chỉ vì
+
+96
+00:08:06,758 --> 00:08:12,815
+tên riêng hoặc giới tính trong
+prompt thay đổi.
+
+97
+00:08:12,815 --> 00:08:18,871
+Nếu vậy, ta không chỉ muốn biết
+output sai.
+
+98
+00:08:18,871 --> 00:08:24,928
+Ta muốn biết yếu tố nào gây ra sự
+thay đổi đó.
+
+99
+00:08:24,928 --> 00:08:30,985
+Đây là lúc causal thinking trở nên
+hữu ích:
+
+100
+00:08:30,985 --> 00:08:37,042
+ta thay đổi một yếu tố, giữ các
+yếu tố khác cố định,
+
+101
+00:08:37,042 --> 00:08:42,140
+rồi đo tác động lên output.
+
+102
+00:08:42,140 --> 00:08:49,153
+Với robustness, vấn đề còn thực tế
+hơn.
+
+103
+00:08:49,153 --> 00:08:56,166
+Một mô hình có thể đạt điểm rất
+cao trong benchmark vì nó
+
+104
+00:08:56,166 --> 00:09:03,179
+học shortcut: từ khóa, format,
+template,
+
+105
+00:09:03,179 --> 00:09:10,192
+hoặc một artifact trong dữ liệu.
+
+106
+00:09:10,192 --> 00:09:17,204
+Nhưng khi môi trường đổi, shortcut
+đó không còn đúng.
+
+107
+00:09:17,204 --> 00:09:24,217
+Nói cách khác, mô hình đúng trong
+lab,
+
+108
+00:09:24,217 --> 00:09:31,230
+nhưng sai khi triển khai.
+
+109
+00:09:31,230 --> 00:09:37,181
+Để hiểu ba vấn đề này, ta cần một
+bộ công cụ nền tảng.
+
+110
+00:09:37,181 --> 00:09:43,131
+Và bộ công cụ đó bắt đầu từ câu
+hỏi rất đơn giản:
+
+111
+00:09:43,131 --> 00:09:49,081
+tương quan khác nhân quả như thế
+nào?
+
+112
+00:09:49,081 --> 00:09:56,213
+Correlation, hay tương quan,
+
+113
+00:09:56,213 --> 00:10:03,345
+nghĩa là hai hiện tượng thường
+xuất hiện cùng nhau.
+
+114
+00:10:03,345 --> 00:10:10,477
+Causation, hay nhân quả, nghĩa là
+một hiện tượng tạo ra,
+
+115
+00:10:10,477 --> 00:10:13,230
+ảnh hưởng,
+
+116
+00:10:13,230 --> 00:10:20,362
+hoặc thay đổi hiện tượng kia theo
+một cơ chế nào đó.
+
+117
+00:10:20,362 --> 00:10:27,494
+Ví dụ: gà gáy thường xảy ra trước
+khi mặt trời mọc.
+
+118
+00:10:27,494 --> 00:10:34,626
+Nhưng gà gáy không làm mặt trời
+mọc.
+
+119
+00:10:34,626 --> 00:10:41,758
+Hai sự kiện có thứ tự thời gian,
+
+120
+00:10:41,758 --> 00:10:48,890
+thậm chí có thể xuất hiện cùng
+nhau rất thường xuyên,
+
+121
+00:10:48,890 --> 00:10:56,022
+nhưng không có nghĩa là có quan hệ
+nhân quả.
+
+122
+00:10:56,022 --> 00:11:01,777
+Trong causal inference,
+
+123
+00:11:01,777 --> 00:11:08,236
+ta thường biểu diễn giả thuyết
+nhân quả bằng một đồ thị có
+
+124
+00:11:08,236 --> 00:11:14,695
+hướng, gọi là DAG: Directed
+Acyclic Graph.
+
+125
+00:11:14,695 --> 00:11:19,950
+Mỗi node là một biến.
+
+126
+00:11:19,950 --> 00:11:26,409
+Mỗi mũi tên là một quan hệ nhân
+quả trực tiếp.
+
+127
+00:11:26,409 --> 00:11:32,664
+Ví dụ: Mưa làm đường ướt.
+
+128
+00:11:32,664 --> 00:11:39,123
+Máy phun nước cũng làm đường ướt.
+
+129
+00:11:39,123 --> 00:11:45,582
+Đường ướt có thể làm nguy cơ tai
+nạn tăng.
+
+130
+00:11:45,582 --> 00:11:52,041
+Khi vẽ ra graph, ta không chỉ ghi
+lại dữ liệu.
+
+131
+00:11:52,041 --> 00:11:58,501
+Ta ghi lại giả thuyết về cơ chế
+sinh ra dữ liệu.
+
+132
+00:11:58,501 --> 00:12:04,210
+Tại sao graph lại quan trọng?
+
+133
+00:12:04,210 --> 00:12:09,675
+Bởi vì nếu không có graph,
+
+134
+00:12:09,675 --> 00:12:15,385
+ta dễ nhầm giữa nguyên nhân thật
+và nguyên nhân giả.
+
+135
+00:12:15,385 --> 00:12:21,094
+Quay lại ví dụ kem và đuối nước.
+
+136
+00:12:21,094 --> 00:12:25,508
+Nếu chỉ nhìn dữ liệu,
+
+137
+00:12:25,508 --> 00:12:31,218
+ta thấy lượng kem bán ra và số vụ
+đuối nước cùng tăng.
+
+138
+00:12:31,218 --> 00:12:36,893
+Nhưng graph đúng hơn sẽ là:
+
+139
+00:12:36,893 --> 00:12:42,602
+Trời nóng làm lượng kem bán ra
+tăng.
+
+140
+00:12:42,602 --> 00:12:48,312
+Trời nóng cũng làm nhiều người đi
+bơi hơn.
+
+141
+00:12:48,312 --> 00:12:54,022
+Đi bơi nhiều hơn làm nguy cơ đuối
+nước tăng.
+
+142
+00:12:54,022 --> 00:12:59,732
+Vậy trời nóng là confounder,
+
+143
+00:12:59,732 --> 00:13:05,442
+tức biến gây nhiễu hoặc nguyên
+nhân chung.
+
+144
+00:13:05,442 --> 00:13:11,875
+Điểm tiếp theo là Structural
+Causal Model,
+
+145
+00:13:11,875 --> 00:13:15,570
+viết tắt là SCM.
+
+146
+00:13:15,570 --> 00:13:22,004
+Nếu DAG cho ta hình dạng của quan
+hệ nhân quả,
+
+147
+00:13:22,004 --> 00:13:28,437
+thì SCM nói rõ hơn: mỗi biến được
+sinh ra bởi một hàm,
+
+148
+00:13:28,437 --> 00:13:30,977
+một cơ chế.
+
+149
+00:13:30,977 --> 00:13:37,411
+Ví dụ: Đường ướt bằng một hàm của
+mưa và máy phun nước.
+
+150
+00:13:37,411 --> 00:13:43,844
+Tai nạn bằng một hàm của đường
+ướt, mật độ xe,
+
+151
+00:13:43,844 --> 00:13:48,694
+và nhiều yếu tố khác.
+
+152
+00:13:48,694 --> 00:13:55,128
+Ý tưởng quan trọng là: dữ liệu
+không tự nhiên xuất hiện.
+
+153
+00:13:55,128 --> 00:14:01,561
+Nó được sinh ra bởi các cơ chế.
+
+154
+00:14:01,561 --> 00:14:05,949
+Nếu ta hiểu cơ chế,
+
+155
+00:14:05,949 --> 00:14:12,383
+ta có thể dự đoán điều gì xảy ra
+khi can thiệp.
+
+156
+00:14:12,383 --> 00:14:19,288
+Bây giờ ta đến khái niệm quan
+trọng nhất: intervention,
+
+157
+00:14:19,288 --> 00:14:23,653
+hay can thiệp.
+
+158
+00:14:23,653 --> 00:14:30,558
+Quan sát và can thiệp là hai việc
+khác nhau.
+
+159
+00:14:30,558 --> 00:14:34,300
+Quan sát là:
+
+160
+00:14:34,300 --> 00:14:41,205
+tôi nhìn những người có X bằng x
+và xem Y như thế nào.
+
+161
+00:14:41,205 --> 00:14:48,111
+Ký hiệu là P(Y | X = x).
+
+162
+00:14:48,111 --> 00:14:55,016
+Can thiệp là: tôi ép X nhận giá
+trị x,
+
+163
+00:14:55,016 --> 00:15:01,921
+bằng một hành động từ bên ngoài,
+
+164
+00:15:01,921 --> 00:15:08,826
+rồi xem Y thay đổi ra sao.
+
+165
+00:15:08,826 --> 00:15:15,731
+Ký hiệu là P(Y | do(X = x)).
+
+166
+00:15:15,731 --> 00:15:22,636
+Sự khác biệt nhỏ trong ký hiệu này
+là một khác biệt rất
+
+167
+00:15:22,636 --> 00:15:28,249
+lớn trong ý nghĩa.
+
+168
+00:15:28,249 --> 00:15:29,967
+Ví dụ:
+
+169
+00:15:29,967 --> 00:15:35,898
+nếu ta quan sát những người uống
+thuốc và thấy họ khỏi
+
+170
+00:15:35,898 --> 00:15:39,118
+bệnh nhiều hơn,
+
+171
+00:15:39,118 --> 00:15:45,049
+ta chưa chắc biết thuốc có tác
+dụng thật.
+
+172
+00:15:45,049 --> 00:15:50,981
+Có thể những người uống thuốc bệnh
+nhẹ hơn.
+
+173
+00:15:50,981 --> 00:15:56,912
+Có thể họ được chăm sóc tốt hơn.
+
+174
+00:15:56,912 --> 00:16:02,843
+Có thể họ có điều kiện kinh tế tốt
+hơn.
+
+175
+00:16:02,843 --> 00:16:08,210
+Câu hỏi nhân quả đúng là:
+
+176
+00:16:08,210 --> 00:16:14,142
+nếu cùng một nhóm người đó không
+uống thuốc,
+
+177
+00:16:14,142 --> 00:16:18,865
+kết quả có khác không?
+
+178
+00:16:18,865 --> 00:16:24,796
+Đây là lý do causal inference quan
+tâm đến can thiệp và
+
+179
+00:16:24,796 --> 00:16:30,727
+phản thực tế, không chỉ quan sát.
+
+180
+00:16:30,727 --> 00:16:38,029
+Khái niệm phản thực tế,
+counterfactual, là tầng sâu nhất.
+
+181
+00:16:38,029 --> 00:16:45,331
+Counterfactual hỏi: trong chính
+tình huống đã xảy ra đó,
+
+182
+00:16:45,331 --> 00:16:52,632
+nếu ta làm khác đi, kết quả sẽ thế
+nào?
+
+183
+00:16:52,632 --> 00:16:59,934
+Ví dụ: bệnh nhân này đã uống thuốc
+và đã khỏi.
+
+184
+00:16:59,934 --> 00:17:06,969
+Câu hỏi phản thực tế là:
+
+185
+00:17:06,969 --> 00:17:14,271
+nếu chính bệnh nhân này không uống
+thuốc,
+
+186
+00:17:14,271 --> 00:17:20,720
+liệu họ có khỏi không?
+
+187
+00:17:20,720 --> 00:17:28,022
+Ta không thể quan sát trực tiếp cả
+hai thế giới.
+
+188
+00:17:28,022 --> 00:17:35,323
+Vì vậy counterfactual luôn cần một
+mô hình nhân quả phía
+
+189
+00:17:35,323 --> 00:17:37,668
+sau.
+
+190
+00:17:37,668 --> 00:17:44,520
+Judea Pearl thường mô tả ba tầng
+này như một chiếc thang
+
+191
+00:17:44,520 --> 00:17:46,996
+nhân quả.
+
+192
+00:17:46,996 --> 00:17:53,847
+Tầng một là association: ta thấy
+gì trong dữ liệu?
+
+193
+00:17:53,847 --> 00:18:00,699
+Tầng hai là intervention: nếu ta
+làm gì đó,
+
+194
+00:18:00,699 --> 00:18:05,375
+chuyện gì xảy ra?
+
+195
+00:18:05,375 --> 00:18:12,227
+Tầng ba là counterfactual: nếu ta
+đã làm khác đi,
+
+196
+00:18:12,227 --> 00:18:17,453
+kết quả sẽ thế nào?
+
+197
+00:18:17,453 --> 00:18:24,305
+LLM hiện nay rất mạnh ở tầng
+association.
+
+198
+00:18:24,305 --> 00:18:31,156
+Nhưng tutorial này đặt câu hỏi:
+
+199
+00:18:31,156 --> 00:18:38,008
+LLM có thể leo lên tầng
+intervention và counterfactual một
+
+200
+00:18:38,008 --> 00:18:44,609
+cách đáng tin cậy không?
+
+201
+00:18:44,610 --> 00:18:47,986
+Khi đưa các khái niệm này vào LLM,
+
+202
+00:18:47,986 --> 00:18:52,256
+tutorial thường tổ chức thành ba
+hướng lớn.
+
+203
+00:18:52,256 --> 00:18:55,831
+Hướng thứ nhất là Causality IN
+LLMs:
+
+204
+00:18:55,831 --> 00:19:00,347
+trong chính LLM có năng lực suy
+luận nhân quả hay không?
+
+205
+00:19:00,347 --> 00:19:01,476
+Ví dụ,
+
+206
+00:19:01,476 --> 00:19:05,991
+nó có biết trời nóng là nguyên
+nhân chung của kem bán chạy
+
+207
+00:19:05,991 --> 00:19:08,374
+và đuối nước tăng không?
+
+208
+00:19:08,374 --> 00:19:11,949
+Hướng thứ hai là Causality FOR
+LLMs:
+
+209
+00:19:11,949 --> 00:19:15,723
+ta dùng công cụ nhân quả để cải
+thiện,
+
+210
+00:19:15,723 --> 00:19:18,603
+kiểm thử hoặc giải thích LLM.
+
+211
+00:19:18,603 --> 00:19:23,118
+Ví dụ, nếu output đổi khi ta thay
+một từ trong prompt,
+
+212
+00:19:23,118 --> 00:19:27,634
+yếu tố đó có đang gây ảnh hưởng
+lên hành vi mô hình không?
+
+213
+00:19:27,634 --> 00:19:31,209
+Hướng thứ ba là Causality WITH
+LLMs:
+
+214
+00:19:31,209 --> 00:19:35,380
+ta dùng LLM để hỗ trợ nghiên cứu
+nhân quả,
+
+215
+00:19:35,380 --> 00:19:39,895
+chẳng hạn đọc tài liệu, gợi ý
+biến, sinh giả thuyết,
+
+216
+00:19:39,895 --> 00:19:44,265
+hoặc hỗ trợ người dùng đặt câu hỏi
+nhân quả.
+
+217
+00:19:44,265 --> 00:19:45,854
+Trong video này,
+
+218
+00:19:45,854 --> 00:19:50,369
+ta tập trung nhiều nhất vào hai
+hướng đầu tiên,
+
+219
+00:19:50,369 --> 00:19:54,884
+vì chúng liên quan trực tiếp đến
+việc đánh giá và hiểu
+
+220
+00:19:54,884 --> 00:19:56,013
+LLM.
+
+221
+00:19:56,013 --> 00:20:01,803
+Chốt lại phần nền tảng: Nếu chỉ
+quan sát dữ liệu,
+
+222
+00:20:01,803 --> 00:20:05,416
+ta thấy tương quan.
+
+223
+00:20:05,416 --> 00:20:11,206
+Nếu có graph và giả thuyết cơ chế,
+
+224
+00:20:11,206 --> 00:20:16,721
+ta có thể hỏi về nguyên nhân.
+
+225
+00:20:16,721 --> 00:20:22,511
+Nếu can thiệp vào một biến, ta hỏi
+điều gì sẽ xảy ra.
+
+226
+00:20:22,511 --> 00:20:28,300
+Nếu hỏi về một thế giới đã không
+xảy ra,
+
+227
+00:20:28,300 --> 00:20:33,435
+ta đang hỏi counterfactual.
+
+228
+00:20:33,435 --> 00:20:38,950
+Bây giờ, ta quay lại với LLM:
+
+229
+00:20:38,950 --> 00:20:44,740
+một mô hình học từ văn bản có thể
+xử lý các câu hỏi này
+
+230
+00:20:44,740 --> 00:20:50,529
+tốt đến đâu? Đây là câu hỏi rất
+quan trọng.
+
+231
+00:20:50,529 --> 00:20:56,319
+Bởi vì nếu LLM chỉ mạnh ở tầng
+association,
+
+232
+00:20:56,319 --> 00:21:02,109
+nó có thể trả lời rất mượt nhưng
+vẫn nhầm bản chất.
+
+233
+00:21:02,109 --> 00:21:07,899
+Còn nếu LLM thật sự xử lý được
+intervention và
+
+234
+00:21:07,899 --> 00:21:13,688
+counterfactual một cách ổn định,
+
+235
+00:21:13,688 --> 00:21:19,478
+nó sẽ hữu ích hơn nhiều trong khoa
+học, y tế, chính sách,
+
+236
+00:21:19,478 --> 00:21:25,268
+tài chính và các hệ thống ra quyết
+định.
+
+237
+00:21:25,268 --> 00:21:31,283
+Khi hỏi "LLM có suy luận nhân quả
+được không?",
+
+238
+00:21:31,283 --> 00:21:37,297
+ta cần cẩn thận. Vì có nhiều mức
+độ khác nhau.
+
+239
+00:21:37,297 --> 00:21:43,312
+Một câu hỏi dễ là: "Mưa có làm
+đường ướt không?".
+
+240
+00:21:43,312 --> 00:21:49,327
+Với kiến thức phổ thông, LLM
+thường trả lời được.
+
+241
+00:21:49,327 --> 00:21:55,318
+Nhưng một câu hỏi khó hơn là:
+
+242
+00:21:55,318 --> 00:22:01,333
+"Nếu ta can thiệp để tắt máy phun
+nước,
+
+243
+00:22:01,333 --> 00:22:07,347
+xác suất đường ướt có giảm không,
+
+244
+00:22:07,347 --> 00:22:12,512
+trong khi trời vẫn mưa?".
+
+245
+00:22:12,512 --> 00:22:18,527
+Câu này yêu cầu mô hình hiểu graph
+và loại câu hỏi can
+
+246
+00:22:18,527 --> 00:22:20,180
+thiệp.
+
+247
+00:22:20,180 --> 00:22:26,194
+Khó hơn nữa là counterfactual:
+"Nếu hôm qua không mưa,
+
+248
+00:22:26,194 --> 00:22:32,209
+con đường đó có còn ướt không?"
+
+249
+00:22:32,209 --> 00:22:33,650
+Trong tutorial,
+
+250
+00:22:33,650 --> 00:22:38,175
+một ví dụ quan trọng là việc LLM
+suy luận từ tương quan
+
+251
+00:22:38,175 --> 00:22:39,520
+sang nhân quả.
+
+252
+00:22:39,520 --> 00:22:44,046
+Nếu trong văn bản có câu: "Khi
+lượng kem bán ra tăng,
+
+253
+00:22:44,046 --> 00:22:47,216
+số vụ cá mập tấn công cũng tăng",
+
+254
+00:22:47,216 --> 00:22:51,741
+LLM không nên kết luận ngay rằng
+kem làm tăng cá mập tấn
+
+255
+00:22:51,741 --> 00:22:54,623
+công. Nó cần nghĩ đến biến ẩn:
+
+256
+00:22:54,623 --> 00:22:59,149
+thời tiết nóng làm người ta mua
+kem nhiều hơn và cũng làm
+
+257
+00:22:59,149 --> 00:23:01,454
+nhiều người đi biển hơn.
+
+258
+00:23:01,454 --> 00:23:05,585
+Đây là bài toán rất tự nhiên với
+con người,
+
+259
+00:23:05,585 --> 00:23:08,467
+nhưng với mô hình học từ text,
+
+260
+00:23:08,467 --> 00:23:11,540
+không phải lúc nào cũng ổn định.
+
+261
+00:23:11,540 --> 00:23:16,066
+Các benchmark kiểu Corr2Cause đi
+theo tinh thần này:
+
+262
+00:23:16,066 --> 00:23:19,908
+đưa cho mô hình các mô tả bằng
+ngôn ngữ,
+
+263
+00:23:19,908 --> 00:23:22,406
+hoặc các quan hệ thống kê,
+
+264
+00:23:22,406 --> 00:23:26,932
+rồi kiểm tra xem nó có suy ra đúng
+hướng nhân quả,
+
+265
+00:23:26,932 --> 00:23:31,457
+common cause, hoặc quan hệ không
+nhân quả hay không.
+
+266
+00:23:31,457 --> 00:23:35,983
+Điểm khó là mô hình có thể từng
+thấy rất nhiều câu về
+
+267
+00:23:35,983 --> 00:23:38,960
+"correlation is not causation",
+
+268
+00:23:38,960 --> 00:23:42,419
+nhưng khi vào một tình huống cụ
+thể,
+
+269
+00:23:42,419 --> 00:23:46,944
+nó vẫn có thể trả lời theo pattern
+quen thuộc thay vì dựng
+
+270
+00:23:46,944 --> 00:23:48,076
+graph đúng.
+
+271
+00:23:48,076 --> 00:23:56,026
+Có hai hướng lớn để xử lý causal
+reasoning với LLM.
+
+272
+00:23:56,026 --> 00:24:03,977
+Hướng thứ nhất là dùng LLM như một
+trợ lý ngôn ngữ,
+
+273
+00:24:03,977 --> 00:24:11,928
+nhưng giao phần tính toán nhân quả
+cho công cụ ngoài.
+
+274
+00:24:11,928 --> 00:24:19,878
+Ví dụ, LLM đọc câu hỏi tự nhiên,
+trích xuất các biến,
+
+275
+00:24:19,878 --> 00:24:24,427
+đề xuất graph,
+
+276
+00:24:24,427 --> 00:24:32,378
+xác định query là intervention hay
+counterfactual,
+
+277
+00:24:32,378 --> 00:24:40,329
+rồi gọi một causal engine để tính.
+
+278
+00:24:40,329 --> 00:24:48,279
+Cách này giống như cho sinh viên
+dùng máy tính và bảng
+
+279
+00:24:48,279 --> 00:24:51,529
+công thức.
+
+280
+00:24:51,529 --> 00:24:59,479
+Nó có thể đáng tin hơn khi bài
+toán formal rõ.
+
+281
+00:24:59,479 --> 00:25:07,648
+Hướng thứ hai là làm cho LLM tự
+học kỹ năng nhân quả bên
+
+282
+00:25:07,648 --> 00:25:15,817
+trong. Ta có thể thêm dữ liệu huấn
+luyện,
+
+283
+00:25:15,817 --> 00:25:23,986
+thêm các bài toán nhân quả,
+
+284
+00:25:23,986 --> 00:25:32,154
+hoặc thêm ràng buộc để mô hình học
+tốt hơn các quan hệ như
+
+285
+00:25:32,154 --> 00:25:40,323
+cause-effect, intervention,
+counterfactual.
+
+286
+00:25:40,323 --> 00:25:48,492
+Cách này tiện hơn khi câu hỏi tự
+nhiên, mở, khó formalize.
+
+287
+00:25:48,492 --> 00:25:56,661
+Nhưng nó cũng khó kiểm soát hơn,
+
+288
+00:25:56,661 --> 00:26:04,830
+vì ta không luôn biết mô hình đã
+suy luận đúng hay chỉ học
+
+289
+00:26:04,830 --> 00:26:10,883
+thêm pattern mới.
+
+290
+00:26:10,883 --> 00:26:12,996
+Để đánh giá LLM,
+
+291
+00:26:12,996 --> 00:26:18,208
+các benchmark như CLadder đặt câu
+hỏi formal hơn.
+
+292
+00:26:18,208 --> 00:26:23,421
+Một bài toán causal reasoning
+không chỉ yêu cầu trả lời
+
+293
+00:26:23,421 --> 00:26:25,005
+yes hoặc no.
+
+294
+00:26:25,005 --> 00:26:30,218
+Nó yêu cầu mô hình đọc mô tả, xác
+định biến, hiểu graph,
+
+295
+00:26:30,218 --> 00:26:35,430
+phân biệt observation với
+intervention, rồi mới trả lời.
+
+296
+00:26:35,430 --> 00:26:40,051
+Điểm khó nằm ở query
+formalization:
+
+297
+00:26:40,051 --> 00:26:45,264
+chuyển câu hỏi tự nhiên thành một
+câu hỏi nhân quả đúng.
+
+298
+00:26:45,264 --> 00:26:47,641
+Nếu formalize sai,
+
+299
+00:26:47,641 --> 00:26:52,853
+câu trả lời sau đó có thể sai dù
+phần tính toán đúng.
+
+300
+00:26:52,853 --> 00:26:54,156
+Hãy để ý:
+
+301
+00:26:54,156 --> 00:26:59,369
+đây là khác biệt giữa "biết nói về
+nhân quả" và "làm suy
+
+302
+00:26:59,369 --> 00:27:01,349
+luận nhân quả".
+
+303
+00:27:01,349 --> 00:27:06,562
+Một mô hình có thể giải thích rất
+hay rằng "ta cần kiểm
+
+304
+00:27:06,562 --> 00:27:08,806
+soát confounder",
+
+305
+00:27:08,806 --> 00:27:13,428
+nhưng khi đưa vào một graph cụ
+thể,
+
+306
+00:27:13,428 --> 00:27:18,181
+nó lại chọn sai biến cần điều
+chỉnh.
+
+307
+00:27:18,181 --> 00:27:23,394
+Vì vậy benchmark formal không chỉ
+kiểm tra kiến thức định
+
+308
+00:27:23,394 --> 00:27:24,697
+nghĩa,
+
+309
+00:27:24,697 --> 00:27:29,909
+mà kiểm tra khả năng vận dụng định
+nghĩa vào từng bài
+
+310
+00:27:29,909 --> 00:27:31,212
+toán.
+
+311
+00:27:31,212 --> 00:27:34,074
+Hãy lấy một ví dụ nhỏ.
+
+312
+00:27:34,074 --> 00:27:39,072
+Giả sử ta có mô tả: gene G ảnh
+hưởng đến việc hút thuốc.
+
+313
+00:27:39,072 --> 00:27:43,495
+Hút thuốc ảnh hưởng đến vàng răng.
+
+314
+00:27:43,495 --> 00:27:48,492
+Gene G cũng ảnh hưởng đến nguy cơ
+bệnh phổi.
+
+315
+00:27:48,492 --> 00:27:51,094
+Câu hỏi quan sát là:
+
+316
+00:27:51,094 --> 00:27:56,092
+"Những người hút thuốc có nguy cơ
+bệnh phổi cao hơn
+
+317
+00:27:56,092 --> 00:27:59,864
+không?" Câu hỏi can thiệp là:
+
+318
+00:27:59,864 --> 00:28:04,862
+"Nếu ta can thiệp để một người
+không hút thuốc,
+
+319
+00:28:04,862 --> 00:28:09,859
+nguy cơ bệnh phổi có giảm không?"
+Hai câu nghe giống nhau,
+
+320
+00:28:09,859 --> 00:28:14,857
+nhưng không hề giống nhau. Một câu
+là quan sát.
+
+321
+00:28:14,857 --> 00:28:17,589
+Một câu là can thiệp.
+
+322
+00:28:17,589 --> 00:28:22,587
+Nếu LLM không phân biệt được hai
+câu này,
+
+323
+00:28:22,587 --> 00:28:27,584
+nó có thể lấy kết quả quan sát để
+trả lời câu hỏi can
+
+324
+00:28:27,584 --> 00:28:28,834
+thiệp.
+
+325
+00:28:28,834 --> 00:28:33,831
+Đây là lỗi rất nguy hiểm trong các
+ứng dụng ra quyết định,
+
+326
+00:28:33,831 --> 00:28:38,829
+vì quyết định thực tế luôn là can
+thiệp:
+
+327
+00:28:38,829 --> 00:28:43,827
+cho thuốc hay không, tăng giá hay
+không,
+
+328
+00:28:43,827 --> 00:28:47,079
+đổi chính sách hay không.
+
+329
+00:28:47,079 --> 00:28:54,697
+Một điểm rất thực tế trong
+tutorial là:
+
+330
+00:28:54,697 --> 00:29:02,315
+không phải mọi câu hỏi "vì sao"
+đều cần do-calculus.
+
+331
+00:29:02,315 --> 00:29:09,933
+Nếu bạn hỏi: "Vì sao laptop của
+tôi nóng?",
+
+332
+00:29:09,933 --> 00:29:17,551
+có thể chỉ cần kiến thức kỹ thuật
+thông thường: bụi, quạt,
+
+333
+00:29:17,551 --> 00:29:23,547
+CPU, nhiệt độ phòng.
+
+334
+00:29:23,547 --> 00:29:31,166
+Nhưng nếu bạn hỏi: "Nếu trường
+chuyển sang học online,
+
+335
+00:29:31,166 --> 00:29:38,784
+điểm trung bình của sinh viên có
+giảm không?",
+
+336
+00:29:38,784 --> 00:29:46,402
+đó là câu hỏi về causal effect. Ta
+cần dữ liệu,
+
+337
+00:29:46,402 --> 00:29:54,020
+giả định và thiết kế phân tích
+nghiêm túc hơn.
+
+338
+00:29:54,020 --> 00:30:00,714
+Vì vậy, một chatbot tương lai có
+thể cần một router.
+
+339
+00:30:00,714 --> 00:30:07,408
+Khi người dùng hỏi, hệ thống đầu
+tiên phân loại câu hỏi.
+
+340
+00:30:07,408 --> 00:30:14,102
+Nếu đó là câu hỏi kiến thức,
+
+341
+00:30:14,102 --> 00:30:20,796
+dùng retrieval hoặc trả lời trực
+tiếp.
+
+342
+00:30:20,796 --> 00:30:27,490
+Nếu là câu hỏi toán, dùng công cụ
+tính toán.
+
+343
+00:30:27,490 --> 00:30:34,185
+Nếu là câu hỏi nhân quả, phân loại
+tiếp: observation,
+
+344
+00:30:34,185 --> 00:30:40,879
+intervention hay counterfactual.
+
+345
+00:30:40,879 --> 00:30:47,573
+Sau đó mới chọn cách giải phù hợp.
+
+346
+00:30:47,573 --> 00:30:54,267
+Đây là cách đưa causal reasoning
+vào hệ thống AI thực tế,
+
+347
+00:30:54,267 --> 00:31:00,961
+thay vì kỳ vọng một mô hình duy
+nhất tự làm mọi thứ.
+
+348
+00:31:00,961 --> 00:31:02,797
+Chốt lại phần này:
+
+349
+00:31:02,797 --> 00:31:07,391
+LLM có thể biểu hiện khả năng suy
+luận nhân quả,
+
+350
+00:31:07,391 --> 00:31:11,985
+nhưng ta không nên chỉ nhìn câu
+trả lời cuối cùng.
+
+351
+00:31:11,985 --> 00:31:14,637
+Ta cần kiểm tra quá trình:
+
+352
+00:31:14,637 --> 00:31:18,308
+mô hình có xác định đúng biến
+không?
+
+353
+00:31:18,308 --> 00:31:20,348
+Có hiểu graph không?
+
+354
+00:31:20,348 --> 00:31:24,942
+Có phân biệt observation và
+intervention không?
+
+355
+00:31:24,942 --> 00:31:29,021
+Có biết khi nào cần công cụ ngoài
+không?
+
+356
+00:31:29,021 --> 00:31:33,616
+Và sau khi hỏi LLM có hiểu nhân
+quả trong thế giới không,
+
+357
+00:31:33,616 --> 00:31:36,777
+ta chuyển sang câu hỏi thứ hai:
+
+358
+00:31:36,777 --> 00:31:41,366
+có thể dùng nhân quả để hiểu chính
+LLM không?
+
+359
+00:31:41,366 --> 00:31:44,936
+Đây là một chuyển hướng rất thú
+vị.
+
+360
+00:31:44,936 --> 00:31:49,530
+Ban đầu, đối tượng nhân quả là thế
+giới: mưa, đường ướt,
+
+361
+00:31:49,530 --> 00:31:52,896
+thuốc, bệnh, chính sách, kết quả.
+
+362
+00:31:52,896 --> 00:31:57,490
+Nhưng từ đây, đối tượng nghiên cứu
+lại chính là mô hình.
+
+363
+00:31:57,490 --> 00:32:02,084
+Ta sẽ hỏi: thành phần nào của
+prompt gây ra output?
+
+364
+00:32:02,084 --> 00:32:06,678
+Thành phần nào bên trong
+Transformer chịu trách nhiệm cho
+
+365
+00:32:06,678 --> 00:32:07,902
+một hành vi?
+
+366
+00:32:07,902 --> 00:32:15,368
+Khi muốn hiểu một LLM,
+
+367
+00:32:15,368 --> 00:32:22,897
+cách đơn giản nhất là coi nó như
+một hộp đen.
+
+368
+00:32:22,897 --> 00:32:30,425
+Ta đưa input vào, quan sát output,
+
+369
+00:32:30,425 --> 00:32:37,953
+rồi thiết kế các biến thể của
+input để xem output thay đổi
+
+370
+00:32:37,953 --> 00:32:40,668
+thế nào.
+
+371
+00:32:40,668 --> 00:32:48,197
+Nếu viết theo toán học, ta có thể
+xem LLM như một hàm:
+
+372
+00:32:48,197 --> 00:32:55,323
+Y bằng f theta của X.
+
+373
+00:32:55,323 --> 00:33:02,852
+X là prompt, context, hoặc input
+text.
+
+374
+00:33:02,852 --> 00:33:10,380
+Y là output, score, hoặc xác suất
+một câu trả lời.
+
+375
+00:33:10,380 --> 00:33:18,190
+Behavioral test trở nên có màu sắc
+nhân quả khi ta thay
+
+376
+00:33:18,190 --> 00:33:26,000
+đổi một yếu tố trong input một
+cách có kiểm soát.
+
+377
+00:33:26,000 --> 00:33:33,810
+Ví dụ, cùng một hồ sơ ứng viên,
+
+378
+00:33:33,810 --> 00:33:41,619
+ta chỉ đổi tên từ John sang Mary.
+
+379
+00:33:41,619 --> 00:33:49,429
+Cùng một bài toán số học, ta chỉ
+đổi template câu hỏi.
+
+380
+00:33:49,429 --> 00:33:57,239
+Cùng một nội dung, ta chỉ
+paraphrase cách diễn đạt.
+
+381
+00:33:57,239 --> 00:34:05,049
+Nếu output đổi mạnh dù label đúng
+không đổi,
+
+382
+00:34:05,049 --> 00:34:12,859
+ta có lý do nghi ngờ mô hình đang
+dựa vào cue bề mặt.
+
+383
+00:34:12,859 --> 00:34:17,411
+Điểm mấu chốt là phải giữ các yếu
+tố khác bất biến.
+
+384
+00:34:17,411 --> 00:34:21,038
+Nếu ta đổi quá nhiều thứ cùng lúc,
+
+385
+00:34:21,038 --> 00:34:25,197
+ta không biết output đổi vì yếu tố
+nào.
+
+386
+00:34:25,197 --> 00:34:28,930
+Đây cũng giống thí nghiệm khoa
+học:
+
+387
+00:34:28,930 --> 00:34:32,130
+muốn đo tác động của một biến,
+
+388
+00:34:32,130 --> 00:34:35,650
+ta cố kiểm soát các biến còn lại.
+
+389
+00:34:35,650 --> 00:34:40,202
+Trong NLP, điều này khó hơn vì
+ngôn ngữ rất linh hoạt.
+
+390
+00:34:40,202 --> 00:34:44,755
+Một paraphrase có thể vô tình đổi
+sắc thái, đổi độ khó,
+
+391
+00:34:44,755 --> 00:34:47,102
+hoặc đổi thông tin ẩn.
+
+392
+00:34:47,102 --> 00:34:51,654
+Vì vậy khi thiết kế test-set nhân
+quả cho LLM,
+
+393
+00:34:51,654 --> 00:34:53,894
+ta phải rất cẩn thận.
+
+394
+00:34:53,894 --> 00:34:57,947
+Nếu muốn kiểm tra bias theo tên
+riêng,
+
+395
+00:34:57,947 --> 00:35:02,427
+ta không nên đồng thời đổi cả nghề
+nghiệp,
+
+396
+00:35:02,427 --> 00:35:05,093
+kinh nghiệm và văn phong.
+
+397
+00:35:05,093 --> 00:35:09,646
+Nếu muốn kiểm tra robustness với
+paraphrase,
+
+398
+00:35:09,646 --> 00:35:14,199
+ta phải chắc rằng paraphrase thật
+sự giữ nguyên ý nghĩa và
+
+399
+00:35:14,199 --> 00:35:15,337
+label.
+
+400
+00:35:15,337 --> 00:35:22,549
+Trong phần này, ta có thể đo
+effect bằng nhiều chỉ số.
+
+401
+00:35:22,549 --> 00:35:29,762
+Nếu là task phân loại, ta đo
+accuracy.
+
+402
+00:35:29,762 --> 00:35:36,974
+Nếu là mô hình sinh văn bản,
+
+403
+00:35:36,974 --> 00:35:44,186
+ta có thể đo logit gap giữa hai
+token.
+
+404
+00:35:44,186 --> 00:35:51,399
+Nếu là bài toán an toàn, ta có thể
+đo toxicity score.
+
+405
+00:35:51,399 --> 00:35:56,020
+Nếu là fairness,
+
+406
+00:35:56,020 --> 00:36:03,232
+ta đo output thay đổi ra sao khi
+thuộc tính nhạy cảm thay
+
+407
+00:36:03,232 --> 00:36:05,543
+đổi.
+
+408
+00:36:05,543 --> 00:36:12,755
+Điểm chung là: ta không chỉ hỏi
+output là gì,
+
+409
+00:36:12,755 --> 00:36:19,967
+mà hỏi output thay đổi bao nhiêu
+khi ta can thiệp vào
+
+410
+00:36:19,967 --> 00:36:22,278
+input.
+
+411
+00:36:22,278 --> 00:36:26,868
+Tuy nhiên, black-box test có giới
+hạn.
+
+412
+00:36:26,868 --> 00:36:30,732
+Nó cho ta biết hành vi thay đổi,
+
+413
+00:36:30,732 --> 00:36:35,523
+nhưng không nói chắc cơ chế bên
+trong là gì.
+
+414
+00:36:35,523 --> 00:36:39,629
+Nếu thay tên riêng làm output đổi,
+
+415
+00:36:39,629 --> 00:36:44,420
+ta biết tên riêng có ảnh hưởng lên
+hành vi.
+
+416
+00:36:44,420 --> 00:36:49,210
+Nhưng ta chưa biết layer nào,
+attention head nào,
+
+417
+00:36:49,210 --> 00:36:54,000
+feature nào trong model tạo ra ảnh
+hưởng đó.
+
+418
+00:36:54,000 --> 00:36:58,791
+Để trả lời câu hỏi cơ chế, ta phải
+mở hộp đen.
+
+419
+00:36:58,791 --> 00:37:03,581
+Nói cách khác: black-box test
+giống như khám triệu chứng.
+
+420
+00:37:03,581 --> 00:37:07,325
+Ta biết bệnh nhân sốt, ho, mệt.
+
+421
+00:37:07,325 --> 00:37:12,035
+Nhưng để biết cơ chế bệnh lý bên
+trong,
+
+422
+00:37:12,035 --> 00:37:15,176
+ta cần xét nghiệm sâu hơn.
+
+423
+00:37:15,176 --> 00:37:19,966
+Với LLM cũng vậy: behavioral test
+phát hiện hiện tượng,
+
+424
+00:37:19,966 --> 00:37:24,756
+còn mechanistic interpretability
+cố truy tìm cơ chế.
+
+425
+00:37:24,756 --> 00:37:27,785
+Chốt lại:
+
+426
+00:37:27,785 --> 00:37:35,435
+black-box behavioral tests là cách
+rất thực dụng để kiểm
+
+427
+00:37:35,435 --> 00:37:38,127
+tra LLM.
+
+428
+00:37:38,127 --> 00:37:45,777
+Nó giúp ta phát hiện bias,
+shortcut, độ nhạy với prompt,
+
+429
+00:37:45,777 --> 00:37:52,172
+và các lỗi hành vi.
+
+430
+00:37:52,172 --> 00:37:59,822
+Nhưng nếu muốn biết "vì sao" ở mức
+cơ chế nội bộ,
+
+431
+00:37:59,822 --> 00:38:07,472
+ta cần white-box interpretability.
+
+432
+00:38:07,472 --> 00:38:15,122
+Và đây là lúc causal mediation,
+
+433
+00:38:15,122 --> 00:38:22,772
+activation patching và sparse
+autoencoder xuất hiện.
+
+434
+00:38:22,772 --> 00:38:29,224
+White-box interpretability bắt đầu
+từ một ý tưởng:
+
+435
+00:38:29,224 --> 00:38:35,676
+thay vì chỉ nhìn input và output,
+
+436
+00:38:35,676 --> 00:38:42,128
+ta nhìn vào trạng thái nội bộ của
+mô hình.
+
+437
+00:38:42,128 --> 00:38:46,675
+Trong Transformer,
+
+438
+00:38:46,675 --> 00:38:53,127
+giữa input và output có rất nhiều
+activation:
+
+439
+00:38:53,127 --> 00:38:59,579
+ở từng layer, từng attention head,
+
+440
+00:38:59,579 --> 00:39:05,894
+từng neuron hoặc feature.
+
+441
+00:39:05,894 --> 00:39:12,346
+Nếu ta xem những activation này
+như biến trung gian,
+
+442
+00:39:12,346 --> 00:39:18,798
+ta có thể đặt câu hỏi nhân quả:
+
+443
+00:39:18,798 --> 00:39:25,250
+phần nào trong model chịu trách
+nhiệm cho hành vi?
+
+444
+00:39:25,250 --> 00:39:32,688
+Trong causal mediation, ta có ba
+thành phần.
+
+445
+00:39:32,688 --> 00:39:40,126
+Treatment: thứ ta thay đổi ban
+đầu.
+
+446
+00:39:40,126 --> 00:39:47,564
+Trong LLM, đó có thể là một thay
+đổi trong prompt.
+
+447
+00:39:47,564 --> 00:39:55,002
+Mediator: biến trung gian.
+
+448
+00:39:55,002 --> 00:40:02,440
+Trong LLM, đó có thể là activation
+của một head, neuron,
+
+449
+00:40:02,440 --> 00:40:09,878
+hoặc feature. Outcome: kết quả cần
+đo.
+
+450
+00:40:09,878 --> 00:40:17,315
+Ví dụ, xác suất mô hình chọn token
+này thay vì token kia.
+
+451
+00:40:17,315 --> 00:40:24,753
+Graph đơn giản là: T đi đến M, M
+đi đến Y,
+
+452
+00:40:24,753 --> 00:40:32,191
+và T cũng có thể đi thẳng đến Y.
+
+453
+00:40:32,191 --> 00:40:38,307
+Ví dụ ngoài đời:
+
+454
+00:40:38,307 --> 00:40:46,468
+tập thể dục có thể làm giảm nguy
+cơ bệnh tim.
+
+455
+00:40:46,468 --> 00:40:54,629
+Nhưng một phần hiệu ứng đó đi qua
+huyết áp.
+
+456
+00:40:54,629 --> 00:41:02,790
+Treatment là tập thể dục. Mediator
+là huyết áp.
+
+457
+00:41:02,790 --> 00:41:10,951
+Outcome là nguy cơ bệnh tim. Ta
+hỏi:
+
+458
+00:41:10,951 --> 00:41:19,112
+tác động của tập thể dục lên bệnh
+tim có bao nhiêu phần đi
+
+459
+00:41:19,112 --> 00:41:27,273
+qua huyết áp? Trong LLM, ta hỏi
+tương tự:
+
+460
+00:41:27,273 --> 00:41:35,434
+tác động của prompt lên output có
+bao nhiêu phần đi qua
+
+461
+00:41:35,434 --> 00:41:43,595
+một activation cụ thể?
+
+462
+00:41:43,595 --> 00:41:48,871
+Activation patching là một thao
+tác thực nghiệm để kiểm
+
+463
+00:41:48,871 --> 00:41:50,702
+tra điều này.
+
+464
+00:41:50,702 --> 00:41:55,978
+Ta chạy model với prompt A và lưu
+activation.
+
+465
+00:41:55,978 --> 00:42:01,255
+Ta chạy model với prompt B, nhưng
+tại một vị trí nào đó,
+
+466
+00:42:01,255 --> 00:42:06,531
+ta thay activation của B bằng
+activation lấy từ A.
+
+467
+00:42:06,531 --> 00:42:11,319
+Sau đó ta xem output có đổi không.
+
+468
+00:42:11,319 --> 00:42:14,135
+Nếu output đổi mạnh,
+
+469
+00:42:14,135 --> 00:42:19,412
+activation được patch có thể nằm
+trên đường cơ chế quan
+
+470
+00:42:19,412 --> 00:42:20,731
+trọng.
+
+471
+00:42:20,731 --> 00:42:26,007
+Trực giác ở đây rất giống
+counterfactual.
+
+472
+00:42:26,007 --> 00:42:31,284
+Ta đang hỏi: nếu prompt B vẫn là
+prompt B,
+
+473
+00:42:31,284 --> 00:42:36,560
+nhưng một phần trạng thái bên
+trong của nó giống prompt A,
+
+474
+00:42:36,560 --> 00:42:39,658
+thì output sẽ thế nào?
+
+475
+00:42:39,658 --> 00:42:44,934
+Nếu chỉ một thay đổi nhỏ ở
+activation làm output chuyển từ
+
+476
+00:42:44,934 --> 00:42:50,211
+đáp án sai sang đúng, hoặc từ "he"
+sang "she",
+
+477
+00:42:50,211 --> 00:42:54,999
+thì activation đó đáng được chú ý.
+
+478
+00:42:54,999 --> 00:42:59,651
+Nhưng có một vấn đề khó: chọn
+mediator nào?
+
+479
+00:42:59,651 --> 00:43:03,367
+Nếu chọn quá ít, ta bỏ sót cơ chế.
+
+480
+00:43:03,367 --> 00:43:08,019
+Nếu chọn quá nhiều, ta gần như lấy
+cả model,
+
+481
+00:43:08,019 --> 00:43:11,845
+và lời giải thích trở nên vô
+nghĩa.
+
+482
+00:43:11,845 --> 00:43:16,497
+Đây là lý do causal abstraction và
+representation learning
+
+483
+00:43:16,497 --> 00:43:20,869
+quan trọng. Ta cần tìm mức biến
+phù hợp:
+
+484
+00:43:20,869 --> 00:43:25,521
+không quá thấp như từng chiều
+activation nhiễu,
+
+485
+00:43:25,521 --> 00:43:29,128
+cũng không quá cao đến mức mơ hồ.
+
+486
+00:43:29,128 --> 00:43:33,780
+Một cách nói khác: giải thích tốt
+phải nằm đúng tầng.
+
+487
+00:43:33,780 --> 00:43:36,731
+Nếu hỏi vì sao xe dừng lại,
+
+488
+00:43:36,731 --> 00:43:41,383
+ta không muốn câu trả lời ở mức
+từng phân tử cao su trong
+
+489
+00:43:41,383 --> 00:43:42,546
+bánh xe.
+
+490
+00:43:42,546 --> 00:43:47,199
+Ta muốn nghe về phanh, ma sát, vận
+tốc và lực.
+
+491
+00:43:47,199 --> 00:43:48,362
+Với LLM,
+
+492
+00:43:48,362 --> 00:43:53,014
+ta cũng cần tìm những biến nội bộ
+ở mức vừa đủ ý nghĩa.
+
+493
+00:43:53,014 --> 00:43:57,865
+Sparse Autoencoder, hay SAE,
+
+494
+00:43:57,865 --> 00:44:03,531
+là một công cụ đang được dùng
+nhiều trong
+
+495
+00:44:03,531 --> 00:44:06,477
+interpretability.
+
+496
+00:44:06,477 --> 00:44:12,143
+Ý tưởng là lấy activation gốc,
+thường rất khó hiểu,
+
+497
+00:44:12,143 --> 00:44:17,809
+rồi học một tập feature thưa hơn.
+
+498
+00:44:17,809 --> 00:44:23,475
+"Thưa" nghĩa là tại một thời điểm
+chỉ một số ít feature
+
+499
+00:44:23,475 --> 00:44:24,891
+bật lên.
+
+500
+00:44:24,891 --> 00:44:30,557
+Hy vọng là các feature này dễ diễn
+giải hơn neuron gốc.
+
+501
+00:44:30,557 --> 00:44:33,503
+Nhưng cần nói rõ:
+
+502
+00:44:33,503 --> 00:44:39,169
+SAE không tự động tạo ra biến nhân
+quả đúng.
+
+503
+00:44:39,169 --> 00:44:44,835
+Nó chỉ giúp ta có ứng viên feature
+tốt hơn để phân tích và
+
+504
+00:44:44,835 --> 00:44:46,567
+can thiệp.
+
+505
+00:44:46,567 --> 00:44:49,518
+Chốt lại phần interpretability:
+
+506
+00:44:49,518 --> 00:44:52,755
+Black-box test giúp ta đo hành vi.
+
+507
+00:44:52,755 --> 00:44:57,244
+White-box test giúp ta can thiệp
+vào bên trong model.
+
+508
+00:44:57,244 --> 00:45:01,053
+Causal mediation cho ta ngôn ngữ
+để hỏi:
+
+509
+00:45:01,053 --> 00:45:04,480
+hiệu ứng đi qua biến trung gian
+nào?
+
+510
+00:45:04,480 --> 00:45:08,969
+Activation patching cho ta một
+cách thực nghiệm để kiểm
+
+511
+00:45:08,969 --> 00:45:10,397
+tra câu hỏi đó.
+
+512
+00:45:10,397 --> 00:45:14,886
+Và SAE có thể giúp ta tìm feature
+dễ hiểu hơn để làm
+
+513
+00:45:14,886 --> 00:45:19,360
+mediator. Nhưng hãy giữ một thái
+độ thận trọng:
+
+514
+00:45:19,360 --> 00:45:23,849
+các công cụ này giúp ta đặt câu
+hỏi tốt hơn và làm thí
+
+515
+00:45:23,849 --> 00:45:25,277
+nghiệm tốt hơn,
+
+516
+00:45:25,277 --> 00:45:29,766
+chứ không tự động biến một mô hình
+khổng lồ thành hoàn
+
+517
+00:45:29,766 --> 00:45:31,194
+toàn minh bạch.
+
+518
+00:45:31,194 --> 00:45:39,004
+Bây giờ ta sang vấn đề thứ ba:
+robustness.
+
+519
+00:45:39,004 --> 00:45:46,814
+Một mô hình có thể đạt điểm rất
+cao trên benchmark,
+
+520
+00:45:46,814 --> 00:45:54,624
+nhưng khi triển khai thật lại sai.
+
+521
+00:45:54,624 --> 00:46:02,434
+Lý do thường là mô hình học
+shortcut.
+
+522
+00:46:02,434 --> 00:46:10,243
+Shortcut là tín hiệu bề mặt chỉ
+đúng trong dữ liệu huấn
+
+523
+00:46:10,243 --> 00:46:18,053
+luyện, nhưng không phải cơ chế
+thật.
+
+524
+00:46:18,053 --> 00:46:25,863
+Trong causal language,
+
+525
+00:46:25,863 --> 00:46:33,673
+ta phân biệt causal signal và
+spurious signal.
+
+526
+00:46:33,673 --> 00:46:37,103
+Ví dụ, trong một benchmark,
+
+527
+00:46:37,103 --> 00:46:42,185
+các câu hỏi có đáp án "No" có thể
+vô tình dài hơn,
+
+528
+00:46:42,185 --> 00:46:45,997
+hoặc có một template đặc biệt.
+
+529
+00:46:45,997 --> 00:46:51,079
+Mô hình học shortcut: thấy
+template đó thì đoán "No".
+
+530
+00:46:51,079 --> 00:46:56,161
+Trong tập test cùng phân phối, nó
+có thể đạt điểm cao.
+
+531
+00:46:56,161 --> 00:47:01,243
+Nhưng khi người ta random hóa
+template hoặc đổi domain,
+
+532
+00:47:01,243 --> 00:47:06,325
+shortcut không còn đúng, và
+performance tụt.
+
+533
+00:47:06,325 --> 00:47:11,408
+Đó là khác biệt giữa ID,
+in-distribution, và OOD,
+
+534
+00:47:11,408 --> 00:47:13,949
+out-of-distribution.
+
+535
+00:47:13,949 --> 00:47:19,031
+ID nghĩa là dữ liệu test giống
+phân phối huấn luyện.
+
+536
+00:47:19,031 --> 00:47:24,113
+OOD nghĩa là dữ liệu đã đổi môi
+trường: domain khác,
+
+537
+00:47:24,113 --> 00:47:29,195
+template khác, ngôn ngữ khác, hoặc
+cách hỏi khác.
+
+538
+00:47:29,195 --> 00:47:34,277
+Một mô hình robust không chỉ cần
+cao điểm ở ID.
+
+539
+00:47:34,277 --> 00:47:38,724
+Nó cần giữ được logic đúng khi
+OOD,
+
+540
+00:47:38,724 --> 00:47:43,806
+ít nhất trong những thay đổi không
+làm đổi bản chất bài
+
+541
+00:47:43,806 --> 00:47:45,077
+toán.
+
+542
+00:47:45,077 --> 00:47:52,931
+Từ góc nhìn nhân quả,
+
+543
+00:47:52,931 --> 00:48:00,850
+ta muốn mô hình dựa vào causal
+signal,
+
+544
+00:48:00,850 --> 00:48:08,770
+tức thông tin thật sự quyết định
+label.
+
+545
+00:48:08,770 --> 00:48:16,690
+Còn spurious signal là những cue
+tình cờ liên quan đến
+
+546
+00:48:16,690 --> 00:48:24,609
+label trong một môi trường. Khi
+môi trường đổi,
+
+547
+00:48:24,609 --> 00:48:32,529
+quan hệ giữa spurious signal và
+label có thể đổi,
+
+548
+00:48:32,529 --> 00:48:39,635
+thậm chí đảo chiều.
+
+549
+00:48:39,635 --> 00:48:47,555
+Vì vậy mô hình dựa vào shortcut sẽ
+không robust.
+
+550
+00:48:47,555 --> 00:48:54,674
+Causal invariance là ý tưởng rằng
+cơ chế thật thường ổn
+
+551
+00:48:54,674 --> 00:49:00,293
+định qua môi trường.
+
+552
+00:49:00,293 --> 00:49:07,412
+Ví dụ, trong nhiều domain khác
+nhau,
+
+553
+00:49:07,412 --> 00:49:14,532
+nếu thông tin y khoa cốt lõi giống
+nhau,
+
+554
+00:49:14,532 --> 00:49:21,651
+chẩn đoán hợp lý phải giống nhau,
+dù câu chữ, format,
+
+555
+00:49:21,651 --> 00:49:28,675
+hoặc bệnh viện khác nhau.
+
+556
+00:49:28,675 --> 00:49:35,794
+Nếu một mô hình đổi output chỉ vì
+prompt được paraphrase,
+
+557
+00:49:35,794 --> 00:49:42,914
+hoặc vì tên riêng thay đổi trong
+khi nội dung nhân quả
+
+558
+00:49:42,914 --> 00:49:50,033
+không đổi, đó là dấu hiệu kém
+robust.
+
+559
+00:49:50,033 --> 00:49:54,725
+Một cách kiểm thử là tạo
+counterfactual pairs.
+
+560
+00:49:54,725 --> 00:49:58,939
+Ta tạo hai input khác nhau ở bề
+mặt,
+
+561
+00:49:58,939 --> 00:50:03,630
+nhưng giữ nguyên causal content và
+label.
+
+562
+00:50:03,630 --> 00:50:08,322
+Ví dụ, đổi tên riêng, đổi style,
+đổi thứ tự câu,
+
+563
+00:50:08,322 --> 00:50:11,950
+nhưng đáp án đúng vẫn phải giữ.
+
+564
+00:50:11,950 --> 00:50:15,462
+Nếu mô hình trả lời khác nhau,
+
+565
+00:50:15,462 --> 00:50:19,911
+nó vi phạm counterfactual
+consistency.
+
+566
+00:50:19,911 --> 00:50:24,602
+Bạn có thể xem counterfactual
+consistency như unit test
+
+567
+00:50:24,602 --> 00:50:25,775
+cho LLM.
+
+568
+00:50:25,775 --> 00:50:30,466
+Trong lập trình, nếu refactor code
+mà chức năng không đổi,
+
+569
+00:50:30,466 --> 00:50:35,032
+test phải vẫn pass. Trong đánh giá
+LLM,
+
+570
+00:50:35,032 --> 00:50:39,723
+nếu ta đổi nuisance variable mà
+label không đổi,
+
+571
+00:50:39,723 --> 00:50:43,586
+mô hình cũng nên giữ câu trả lời.
+
+572
+00:50:43,586 --> 00:50:50,395
+Robustness vì vậy không chỉ là
+chống lỗi chính tả hay
+
+573
+00:50:50,395 --> 00:50:56,341
+paraphrase. Ở mức sâu hơn,
+
+574
+00:50:56,341 --> 00:51:03,150
+robustness là khả năng bám vào cơ
+chế thật khi môi trường
+
+575
+00:51:03,150 --> 00:51:05,208
+thay đổi.
+
+576
+00:51:05,208 --> 00:51:12,017
+Đây cũng là lý do causality quan
+trọng cho AI agents.
+
+577
+00:51:12,017 --> 00:51:18,827
+Khi một hệ thống không chỉ trả lời
+text, mà còn gọi tool,
+
+578
+00:51:18,827 --> 00:51:25,636
+viết code, đặt lịch, điều khiển hệ
+thống,
+
+579
+00:51:25,636 --> 00:51:32,446
+thì mỗi hành động của nó là một
+can thiệp vào thế giới.
+
+580
+00:51:32,446 --> 00:51:39,255
+Muốn hành động tốt, nó phải dự
+đoán hậu quả của can thiệp,
+
+581
+00:51:39,255 --> 00:51:46,064
+không chỉ dự đoán token tiếp theo.
+
+582
+00:51:46,064 --> 00:51:50,397
+Hãy tổng kết lại.
+
+583
+00:51:50,397 --> 00:51:57,113
+LLM rất mạnh vì học pattern từ dữ
+liệu khổng lồ.
+
+584
+00:51:57,113 --> 00:52:03,828
+Nhưng pattern không đồng nghĩa với
+cơ chế.
+
+585
+00:52:03,828 --> 00:52:10,544
+Causal Inference cung cấp cho ta
+một bộ ngôn ngữ để hỏi
+
+586
+00:52:10,544 --> 00:52:17,260
+sâu hơn: Ta quan sát thấy gì?
+
+587
+00:52:17,260 --> 00:52:23,976
+Nếu can thiệp thì điều gì xảy ra?
+
+588
+00:52:23,976 --> 00:52:30,692
+Nếu trong quá khứ làm khác đi thì
+kết quả có khác không?
+
+589
+00:52:30,692 --> 00:52:36,507
+Với LLM, causality giúp ở ba mặt.
+
+590
+00:52:36,507 --> 00:52:39,648
+Một là reasoning:
+
+591
+00:52:39,648 --> 00:52:45,464
+đánh giá xem mô hình có thật sự
+suy luận nguyên nhân-kết
+
+592
+00:52:45,464 --> 00:52:47,312
+quả không.
+
+593
+00:52:47,312 --> 00:52:53,128
+Hai là interpretability: dùng
+intervention,
+
+594
+00:52:53,128 --> 00:52:58,943
+mediation và activation patching
+để hiểu hành vi của
+
+595
+00:52:58,943 --> 00:53:03,378
+model. Ba là robustness:
+
+596
+00:53:03,378 --> 00:53:09,193
+kiểm tra xem mô hình có bám vào
+causal signal hay chỉ học
+
+597
+00:53:09,193 --> 00:53:10,856
+shortcut.
+
+598
+00:53:10,856 --> 00:53:15,169
+Điểm quan trọng nhất là: causality
+không thay thế LLM.
+
+599
+00:53:15,169 --> 00:53:19,483
+Nó giúp ta đặt câu hỏi đúng hơn,
+kiểm thử mô hình tốt hơn,
+
+600
+00:53:19,483 --> 00:53:23,796
+hiểu cơ chế rõ hơn, và xây dựng hệ
+thống AI đáng tin hơn.
+
+601
+00:53:23,796 --> 00:53:26,199
+Nếu LLM là cỗ máy học pattern,
+
+602
+00:53:26,199 --> 00:53:29,885
+thì causal inference là lăng kính
+giúp ta hỏi:
+
+603
+00:53:29,885 --> 00:53:33,170
+pattern đó có phản ánh cơ chế thật
+không?

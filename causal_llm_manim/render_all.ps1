@@ -1,0 +1,6 @@
+manim -qh scenes/causality_for_llms_25min.py Act01_Intro_Reliability
+manim -qh scenes/causality_for_llms_25min.py Act02_Causal_Graphs
+manim -qh scenes/causality_for_llms_25min.py Act03_Intervention_Simpson
+manim -qh scenes/causality_for_llms_25min.py Act04_Evaluating_LLMs
+manim -qh scenes/causality_for_llms_25min.py Act05_Causally_Understanding_LLMs
+manim -qh scenes/causality_for_llms_25min.py Act06_Mediation_Conclusion

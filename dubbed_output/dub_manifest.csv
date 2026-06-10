@@ -1,0 +1,54 @@
+index,script_start,script_end,video_start,video_end,target_ms,tts_ms,raw_speed,speed,text_preview
+1,00:00:00,00:00:35,00:00:00,00:00:31,31239,40896,1.309,1.309,"Hãy tưởng tượng bạn hỏi một hệ thống AI: ""Làm sao để phô mai dính hơn trên pizza?"". Và nó trả lời rấ"
+2,00:00:35,00:01:20,00:00:31,00:01:11,40165,46800,1.165,1.165,"Các mô hình ngôn ngữ lớn, như GPT, Gemini hay LLaMA, học từ một lượng văn bản khổng lồ. Chúng rất gi"
+3,00:01:20,00:02:10,00:01:11,00:01:56,44627,51576,1.156,1.156,"Đó là lý do tutorial này đặt Causal Inference, tức suy luận nhân quả, vào trung tâm của câu chuyện v"
+4,00:02:10,00:03:10,00:01:56,00:02:50,53553,61296,1.145,1.145,"Trong video này, chúng ta sẽ đi theo một mạch rất cụ thể. Đầu tiên, ta nhìn lại LLM mạnh ở đâu và yế"
+5,00:03:10,00:04:00,00:02:50,00:03:34,44627,37656,0.844,1.000,Mục tiêu không phải là biến bạn thành chuyên gia causal inference sau một giờ. Mục tiêu là để bạn có
+6,00:04:00,00:05:10,00:03:34,00:04:37,62479,55104,0.882,1.000,"Về cốt lõi, một Large Language Model là một mạng neural được huấn luyện để dự đoán token tiếp theo. "
+7,00:05:10,00:06:15,00:04:37,00:05:35,58015,60336,1.040,1.040,"Sức mạnh của LLM đến từ việc nó học được rất nhiều pattern: pattern ngữ pháp, pattern lập luận, patt"
+8,00:06:15,00:07:30,00:05:35,00:06:42,66941,56040,0.837,1.000,Tutorial chỉ ra ba điểm nghẽn kỹ thuật lớn của LLM. Thứ nhất là causal reasoning: mô hình có hiểu vì
+9,00:07:30,00:08:45,00:06:42,00:07:49,66941,51048,0.763,1.000,"Lấy ví dụ causal reasoning. Nếu ta nói: ""Khi số người mua kem tăng, số vụ đuối nước cũng tăng"", một "
+10,00:08:45,00:09:45,00:07:49,00:08:42,53553,51648,0.964,1.000,"Với interpretability, câu hỏi là: nếu mô hình trả lời sai, ta có biết nó sai vì đâu không? Ví dụ, mộ"
+11,00:09:45,00:10:40,00:08:42,00:09:31,49090,37848,0.771,1.000,"Với robustness, vấn đề còn thực tế hơn. Một mô hình có thể đạt điểm rất cao trong benchmark vì nó họ"
+12,00:10:40,00:11:00,00:09:31,00:09:49,17851,18312,1.026,1.026,"Để hiểu ba vấn đề này, ta cần một bộ công cụ nền tảng. Và bộ công cụ đó bắt đầu từ câu hỏi rất đơn g"
+13,00:11:00,00:12:15,00:09:49,00:10:56,66941,48744,0.728,1.000,"Correlation, hay tương quan, nghĩa là hai hiện tượng thường xuất hiện cùng nhau. Causation, hay nhân"
+14,00:12:15,00:13:25,00:10:56,00:11:59,62479,54432,0.871,1.000,"Trong causal inference, ta thường biểu diễn giả thuyết nhân quả bằng một đồ thị có hướng, gọi là DAG"
+15,00:13:25,00:14:40,00:11:59,00:13:05,66941,56496,0.844,1.000,"Tại sao graph lại quan trọng? Bởi vì nếu không có graph, ta dễ nhầm giữa nguyên nhân thật và nguyên "
+16,00:14:40,00:15:55,00:13:05,00:14:12,66941,62568,0.935,1.000,"Điểm tiếp theo là Structural Causal Model, viết tắt là SCM. Nếu DAG cho ta hình dạng của quan hệ nhâ"
+17,00:15:55,00:17:20,00:14:12,00:15:28,75866,56160,0.740,1.000,"Bây giờ ta đến khái niệm quan trọng nhất: intervention, hay can thiệp. Quan sát và can thiệp là hai "
+18,00:17:20,00:18:30,00:15:28,00:16:31,62478,49464,0.792,1.000,"Ví dụ: nếu ta quan sát những người uống thuốc và thấy họ khỏi bệnh nhiều hơn, ta chưa chắc biết thuố"
+19,00:18:30,00:19:45,00:16:31,00:17:38,66941,50112,0.749,1.000,"Khái niệm phản thực tế, counterfactual, là tầng sâu nhất. Counterfactual hỏi: trong chính tình huống"
+20,00:19:45,00:21:00,00:17:38,00:18:45,66942,54744,0.818,1.000,Judea Pearl thường mô tả ba tầng này như một chiếc thang nhân quả. Tầng một là association: ta thấy 
+21,00:21:00,00:22:20,00:18:45,00:19:56,71403,95136,1.332,1.332,"Khi đưa các khái niệm này vào LLM, tutorial thường tổ chức thành ba hướng lớn. Hướng thứ nhất là Cau"
+22,00:22:20,00:24:00,00:19:56,00:21:25,89255,83952,0.941,1.000,"Chốt lại phần nền tảng: Nếu chỉ quan sát dữ liệu, ta thấy tương quan. Nếu có graph và giả thuyết cơ "
+23,00:24:00,00:25:15,00:21:25,00:22:32,66941,60384,0.902,1.000,"Khi hỏi ""LLM có suy luận nhân quả được không?"", ta cần cẩn thận. Vì có nhiều mức độ khác nhau. Một c"
+24,00:25:15,00:26:40,00:22:32,00:23:48,75867,95400,1.257,1.257,"Trong tutorial, một ví dụ quan trọng là việc LLM suy luận từ tương quan sang nhân quả. Nếu trong văn"
+25,00:26:40,00:28:00,00:23:48,00:24:59,71403,53520,0.750,1.000,Có hai hướng lớn để xử lý causal reasoning với LLM. Hướng thứ nhất là dùng LLM như một trợ lý ngôn n
+26,00:28:00,00:29:20,00:24:59,00:26:11,71404,46296,0.648,1.000,"Hướng thứ hai là làm cho LLM tự học kỹ năng nhân quả bên trong. Ta có thể thêm dữ liệu huấn luyện, t"
+27,00:29:20,00:30:50,00:26:11,00:27:31,80329,92880,1.156,1.156,"Để đánh giá LLM, các benchmark như CLadder đặt câu hỏi formal hơn. Một bài toán causal reasoning khô"
+28,00:30:50,00:32:15,00:27:31,00:28:47,75867,86208,1.136,1.136,Hãy lấy một ví dụ nhỏ. Giả sử ta có mô tả: gene G ảnh hưởng đến việc hút thuốc. Hút thuốc ảnh hưởng 
+29,00:32:15,00:33:30,00:28:47,00:29:54,66941,51000,0.762,1.000,"Một điểm rất thực tế trong tutorial là: không phải mọi câu hỏi ""vì sao"" đều cần do-calculus. Nếu bạn"
+30,00:33:30,00:34:45,00:29:54,00:31:01,66941,59088,0.883,1.000,"Vì vậy, một chatbot tương lai có thể cần một router. Khi người dùng hỏi, hệ thống đầu tiên phân loại"
+31,00:34:45,00:36:00,00:31:01,00:32:08,66941,92088,1.376,1.376,"Chốt lại phần này: LLM có thể biểu hiện khả năng suy luận nhân quả, nhưng ta không nên chỉ nhìn câu "
+32,00:36:00,00:37:10,00:32:08,00:33:10,62478,46344,0.742,1.000,"Khi muốn hiểu một LLM, cách đơn giản nhất là coi nó như một hộp đen. Ta đưa input vào, quan sát outp"
+33,00:37:10,00:38:20,00:33:10,00:34:13,62479,47160,0.755,1.000,Behavioral test trở nên có màu sắc nhân quả khi ta thay đổi một yếu tố trong input một cách có kiểm 
+34,00:38:20,00:39:30,00:34:13,00:35:15,62478,80256,1.285,1.285,"Điểm mấu chốt là phải giữ các yếu tố khác bất biến. Nếu ta đổi quá nhiều thứ cùng lúc, ta không biết"
+35,00:39:30,00:40:45,00:35:15,00:36:22,66941,53280,0.796,1.000,"Trong phần này, ta có thể đo effect bằng nhiều chỉ số. Nếu là task phân loại, ta đo accuracy. Nếu là"
+36,00:40:45,00:41:55,00:36:22,00:37:25,62478,79344,1.270,1.270,"Tuy nhiên, black-box test có giới hạn. Nó cho ta biết hành vi thay đổi, nhưng không nói chắc cơ chế "
+37,00:41:55,00:43:00,00:37:25,00:38:23,58016,42600,0.734,1.000,Chốt lại: black-box behavioral tests là cách rất thực dụng để kiểm tra LLM. Nó giúp ta phát hiện bia
+38,00:43:00,00:44:10,00:38:23,00:39:25,62478,45432,0.727,1.000,"White-box interpretability bắt đầu từ một ý tưởng: thay vì chỉ nhìn input và output, ta nhìn vào trạ"
+39,00:44:10,00:45:25,00:39:25,00:40:32,66941,61080,0.912,1.000,"Trong causal mediation, ta có ba thành phần. Treatment: thứ ta thay đổi ban đầu. Trong LLM, đó có th"
+40,00:45:25,00:46:45,00:40:32,00:41:44,71404,49680,0.696,1.000,Ví dụ ngoài đời: tập thể dục có thể làm giảm nguy cơ bệnh tim. Nhưng một phần hiệu ứng đó đi qua huy
+41,00:46:45,00:48:05,00:41:44,00:42:55,71404,80040,1.121,1.121,Activation patching là một thao tác thực nghiệm để kiểm tra điều này. Ta chạy model với prompt A và 
+42,00:48:05,00:49:10,00:42:55,00:43:53,58015,80424,1.386,1.386,"Nhưng có một vấn đề khó: chọn mediator nào? Nếu chọn quá ít, ta bỏ sót cơ chế. Nếu chọn quá nhiều, t"
+43,00:49:10,00:50:10,00:43:53,00:44:47,53553,54336,1.015,1.015,"Sparse Autoencoder, hay SAE, là một công cụ đang được dùng nhiều trong interpretability. Ý tưởng là "
+44,00:50:10,00:51:00,00:44:47,00:45:31,44627,59160,1.326,1.326,Chốt lại phần interpretability: Black-box test giúp ta đo hành vi. White-box test giúp ta can thiệp 
+45,00:51:00,00:52:10,00:45:31,00:46:34,62479,41544,0.665,1.000,"Bây giờ ta sang vấn đề thứ ba: robustness. Một mô hình có thể đạt điểm rất cao trên benchmark, nhưng"
+46,00:52:10,00:53:30,00:46:34,00:47:45,71404,89352,1.251,1.251,"Ví dụ, trong một benchmark, các câu hỏi có đáp án ""No"" có thể vô tình dài hơn, hoặc có một template "
+47,00:53:30,00:54:40,00:47:45,00:48:48,62478,39216,0.628,1.000,"Từ góc nhìn nhân quả, ta muốn mô hình dựa vào causal signal, tức thông tin thật sự quyết định label."
+48,00:54:40,00:55:50,00:48:48,00:49:50,62478,43824,0.701,1.000,"Causal invariance là ý tưởng rằng cơ chế thật thường ổn định qua môi trường. Ví dụ, trong nhiều doma"
+49,00:55:50,00:56:50,00:49:50,00:50:44,53553,67368,1.258,1.258,"Một cách kiểm thử là tạo counterfactual pairs. Ta tạo hai input khác nhau ở bề mặt, nhưng giữ nguyên"
+50,00:56:50,00:58:00,00:50:44,00:51:46,62478,53904,0.863,1.000,"Robustness vì vậy không chỉ là chống lỗi chính tả hay paraphrase. Ở mức sâu hơn, robustness là khả n"
+51,00:58:00,00:58:50,00:51:46,00:52:31,44628,39288,0.880,1.000,Hãy tổng kết lại. LLM rất mạnh vì học pattern từ dữ liệu khổng lồ. Nhưng pattern không đồng nghĩa vớ
+52,00:58:50,00:59:35,00:52:31,00:53:11,40164,41520,1.034,1.034,"Với LLM, causality giúp ở ba mặt. Một là reasoning: đánh giá xem mô hình có thật sự suy luận nguyên "
+53,00:59:35,01:00:00,00:53:11,00:53:33,22314,38256,1.714,1.714,"Điểm quan trọng nhất là: causality không thay thế LLM. Nó giúp ta đặt câu hỏi đúng hơn, kiểm thử mô "

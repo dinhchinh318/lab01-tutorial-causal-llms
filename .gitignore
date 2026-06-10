@@ -1,0 +1,61 @@
+# Python environments and cache
+.venv/
+.venv_new/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets/config
+.env
+.env.*
+!.env.example
+
+# Manim/render artifacts
+media/
+causal_llm_manim/media/
+_review_frames/
+
+# Generated dubbed video artifacts
+# Keep source code in Git; store final videos/audio via Drive, GitHub Releases, or Git LFS.
+dubbed_output/*
+!dubbed_output/.gitkeep
+!dubbed_output/causality_for_llms_subtitles.srt
+!dubbed_output/causality_for_llms_subtitles.ass
+!dubbed_output/dub_manifest.csv
+
+# Large/generated media and archives
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.zip
+*.7z
+*.rar
+
+# Raw/reference files that are not needed for rebuilding the project
+transcript*.txt
+transcript*.json
+*.pdf
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+
+# Editor/OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
